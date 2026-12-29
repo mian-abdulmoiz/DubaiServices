@@ -84,8 +84,9 @@ TEMPLATES = [
         },
     },
 ]
-
+ALLOWED_HOSTS = ['localhost', '127.0.0.1', '.vercel.app']
 WSGI_APPLICATION = 'dubai.wsgi.application'
+
 
 
 # Database
