@@ -2,3 +2,4 @@ django
 pillow
 python-dotenv
 dj-database-url
+django-cloudinary-storage
