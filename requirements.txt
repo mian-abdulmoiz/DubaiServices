@@ -4,4 +4,5 @@ python-dotenv
 dj-database-url
 django-cloudinary-storage
 whitenoise
-
+dj-database-url
+psycopg2-binary
