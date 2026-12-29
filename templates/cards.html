@@ -1,0 +1,11 @@
+<div class="row services-grid">
+{% for s in services %}
+  <div class="col-6 col-lg-4"><div class="box h-100 reveal position-relative">
+    {% if s.image %}<img src="{{ s.image.url }}" alt="{{ s.name }}" class="img-fluid rounded mb-3">{% endif %}
+    <i class="bi bi-{{ s.icon }} icon"></i>
+    <h3 class="h6 mt-3">{{ s.name }}</h3>
+    <p class="small text-secondary">{{ s.description }}</p>
+    <a class="accent small stretched-link" href="{% url 'service' s.id %}">View service <i class="bi bi-arrow-right"></i></a>
+  </div></div>
+{% empty %}<p>No service found.</p>{% endfor %}
+</div>

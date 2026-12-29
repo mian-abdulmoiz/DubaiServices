@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="box mx-auto form-card">
+  <h1 class="h4 mb-3">{{ title }}</h1>
+  <form method="post">{% csrf_token %}
+    {{ form.non_field_errors }}
+    {% for f in form %}
+      <div class="mb-3"><label class="form-label" for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}
+      <div class="text-warning small">{{ f.errors }}</div></div>
+    {% endfor %}
+    <button class="btn btn-accent w-100">{{ title }}</button>
+  </form>
+</div>
+{% endblock %}

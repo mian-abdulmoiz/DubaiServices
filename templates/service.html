@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<a class="accent" href="{% url 'services' %}"><i class="bi bi-arrow-left"></i> All services</a>
+<section class="box my-3 p-4">
+  <div class="row g-4 align-items-center">
+    <div class="col-lg-7">
+      <i class="bi bi-{{ item.icon }} icon"></i>
+      <h1 class="fw-bold mt-2">{{ item.name }}</h1>
+      <p class="text-secondary">{{ item.description }}</p>
+      <p>Visit fee <strong class="accent">AED {{ FEE }}</strong></p>
+      <a class="btn btn-accent btn-lg" href="{% url 'book' %}?service={{ item.id }}">Book this service</a>
+    </div>
+    {% if item.image %}<div class="col-lg-5"><img class="img-fluid rounded-4" src="{{ item.image.url }}" alt="{{ item.name }}"></div>{% endif %}
+  </div>
+</section>
+<div class="row g-3">
+  <div class="col-md-6"><div class="box h-100">
+    <h2 class="h5">What we help with</h2>
+    <ul class="list-unstyled mb-0">{% for line in item.includes.splitlines %}<li class="py-1"><i class="bi bi-check2-circle accent"></i> {{ line }}</li>{% endfor %}</ul>
+  </div></div>
+  <div class="col-md-6"><div class="box h-100">
+    <h2 class="h5">How your visit works</h2>
+    <ol class="mb-0"><li>Book a date and area</li><li>We call you to confirm</li><li>Our technician checks the problem</li></ol>
+  </div></div>
+</div>
+<h2 class="h4 mt-5 mb-3">Other services</h2>
+{% include 'cards.html' %}
+{% endblock %}

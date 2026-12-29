@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1 class="h3">Our services</h1>
+<form class="d-flex gap-2 mb-3"><input class="form-control" name="q" value="{{ q }}" placeholder="Search services"><button class="btn btn-accent">Search</button></form>
+{% include 'cards.html' %}
+{% endblock %}

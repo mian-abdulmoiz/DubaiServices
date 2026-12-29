@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<section class="box hero">
+  <img class="hero-bg" src="{% static 'images/hero.jpg' %}" alt="">
+  <p class="accent mb-2"><i class="bi bi-geo-alt"></i> Serving Dubai</p>
+  <h1 class="display-5 fw-bold">Electric and plumbing problems, <span class="accent">fixed properly.</span></h1>
+  <p class="text-secondary">Drain opening, leak repair, wiring and more. Visit fee AED {{ FEE }}.</p>
+  <a class="btn btn-accent btn-lg" href="{% url 'book' %}">Book a visit</a>
+<div class="valve3d" id="valve" aria-hidden="true"></div>
+</section>
+<ul class="line-list my-4">
+  <li><i class="bi bi-cash-coin"></i> Clear visit fee</li>
+  <li><i class="bi bi-shield-check"></i> Careful work</li>
+  <li><i class="bi bi-phone"></i> Easy booking</li>
+</ul>
+
+<h2 class="h4 mt-5 mb-3">What do you need?</h2>
+{% include 'cards.html' %}
+
+<h2 class="h4 mt-5 mb-3">Areas we cover</h2>
+<ul class="line-list">
+  {% for a in areas %}
+    <li>{{ a.name }}</li>
+  {% endfor %}
+</ul>
+
+<h2 class="h4 mt-5 mb-3">How it works</h2>
+<ol class="steps">
+  <li>Create your account</li>
+  <li>Choose a service, area and date</li>
+  <li>We call you to confirm</li>
+</ol>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="{% static 'js/valve.js' %}"></script>
+{% endblock %}

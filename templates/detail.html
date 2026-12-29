@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="box mx-auto form-card">
+  <h1 class="h4">{{ item.service }}</h1>
+  <p>Name: {{ item.name }}<br>Mobile: {{ item.mobile }}<br>Area: {{ item.area }}<br>Date: {{ item.date }}<br>Status: {{ item.status }}</p>
+  <p>{{ item.problem }}</p>
+  <a class="btn btn-accent" href="{% url 'bookings' %}">Back</a>
+</div>
+{% endblock %}

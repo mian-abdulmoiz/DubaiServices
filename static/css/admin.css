@@ -1,0 +1,32 @@
+html,html[data-theme="light"],html[data-theme="dark"]{
+--primary:#1E7EA0;--secondary:#104E6F;--accent:#A9E4F7;--primary-fg:#E6F8FF;--body-fg:#E6F8FF;--body-bg:#0B2A3D;--body-quiet-color:#A9E4F7;--body-medium-color:#A9E4F7;--body-loud-color:#E6F8FF;
+--header-color:#E6F8FF;--header-branding-color:#E6F8FF;--header-bg:#104E6F;--header-link-color:#E6F8FF;--breadcrumbs-fg:#A9E4F7;--breadcrumbs-link-fg:#E6F8FF;--breadcrumbs-bg:transparent;
+--link-fg:#A9E4F7;--link-hover-color:#E6F8FF;--link-selected-fg:#E6F8FF;--hairline-color:#1E7EA0;--border-color:#1E7EA0;--error-fg:#A9E4F7;
+--message-success-bg:#104E6F;--message-warning-bg:#104E6F;--message-error-bg:#104E6F;--darkened-bg:#104E6F;--selected-bg:#1E7EA0;--selected-row:#1E7EA0;
+--button-fg:#E6F8FF;--button-bg:#1E7EA0;--button-hover-bg:#104E6F;--default-button-bg:#104E6F;--default-button-hover-bg:#1E7EA0;--close-button-bg:#104E6F;--close-button-hover-bg:#1E7EA0;--delete-button-bg:#104E6F;--delete-button-hover-bg:#1E7EA0;
+--object-tools-fg:#0B2A3D;--object-tools-bg:#A9E4F7;--object-tools-hover-bg:#E6F8FF;color-scheme:dark}
+body{background:var(--c1) url('../images/bg.jpg') center/cover fixed}
+.theme-toggle{display:none!important}
+#container,.main,#main,.content{background:transparent}
+#header,.module,#changelist-filter,#nav-sidebar,.submit-row,#login-form,#toolbar,#changelist .paginator,.inline-group{background:var(--glass)!important;border:1px solid var(--line)!important;border-radius:20px;box-shadow:var(--shine);backdrop-filter:blur(16px) saturate(140%)}
+#header{margin:12px;padding:14px 22px;animation:rise .5s}
+.module{overflow:hidden;animation:rise .6s both;transition:transform .3s,border-color .3s}
+.module:nth-child(2){animation-delay:.12s}.module:nth-child(3){animation-delay:.24s}
+.dashboard .module:hover{transform:translateY(-5px);border-color:var(--c4)!important}
+.module caption,.module h2,thead th{background:rgba(30,126,160,.55)!important;color:var(--c6)!important}
+table,tbody tr,th,td,.form-row,fieldset{background:transparent}
+tbody tr{animation:rise .45s both;transition:background .25s}
+tbody tr:hover{background:rgba(77,182,214,.22)}
+input:not([type=checkbox]):not([type=submit]),select,textarea{background:var(--c1)!important;color:var(--c6)!important;border:1px solid var(--c3)!important;border-radius:12px!important;transition:box-shadow .3s}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rgba(77,182,214,.35)}
+input[type=checkbox]{accent-color:var(--c4)}
+.button,input[type=submit],.submit-row a.deletelink,.object-tools a{border-radius:30px!important;box-shadow:var(--shine);transition:transform .2s}
+.button:hover,input[type=submit]:hover,.object-tools a:hover{transform:translateY(-2px)}
+.addlink,.changelink,.deletelink,.viewlink,.inlinechangelink,.inlinedeletelink,.historylink{background-image:none!important;padding-left:0!important}
+.addlink::before{content:'+ '}.changelink::before{content:'✎ '}.deletelink::before{content:'× '}
+img[src$=".svg"],.related-widget-wrapper-link img,.datetimeshortcuts .date-icon,.datetimeshortcuts .clock-icon{filter:grayscale(1) brightness(2.2)}
+.errornote,.errorlist li{background:var(--c2)!important;color:var(--c6)!important;border-color:var(--c5)!important;border-radius:14px}
+ul.messagelist{display:none}
+.login #container{margin-top:8vh;background:transparent;border:0;animation:pop .6s}
+.login #login-form{padding:24px}.login #header{margin:0 0 14px}
+.calendarbox,.clockbox,.selector-chosen,.selector-available select{background:var(--c2)!important;color:var(--c6)!important;border-color:var(--c3)!important;border-radius:14px}
