@@ -24,8 +24,14 @@ function movePill(link) {
 }
 
 const resetPill = () => movePill($('.pills .nav-link.active')[0]);
-$('.pills .nav-link').on('mouseenter focus', function () { movePill(this); });
-$('.pills').on('mouseleave', resetPill);
+// move the pill only on click, then open the page
+$('.pills a.nav-link').on('click', function (e) {
+  if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  const url = this.href;
+  movePill(this);
+  setTimeout(() => location.href = url, 450);
+});
 $('#menu').on('shown.bs.collapse', resetPill);
 $(window).on('load resize', resetPill);
 
@@ -34,14 +40,6 @@ $('form[action$="logout/"]').on('submit', function (e) {
   e.preventDefault();
   glassPopup('Logout?', 'You will need to sign in again.', 'Logout', () => this.submit());
 });
-
-// welcome offer, once per visit, on the home page
-if (location.pathname === '/' && !sessionStorage.getItem('welcomed')) {
-  setTimeout(() => {
-    sessionStorage.setItem('welcomed', '1');
-    glassPopup('Need a technician?', 'Choose a service, area and date in a minute.', 'Book a visit', () => location.href = '/book/');
-  }, 2500);
-}
 
 // show a spinner while a form is sending
 $('.form-card form').on('submit', function () {

@@ -9,13 +9,23 @@
   <a class="btn btn-accent btn-lg" href="{% url 'book' %}">Book a visit</a>
 <div class="valve3d" id="valve" aria-hidden="true"></div>
 </section>
-<ul class="line-list my-4">
-  <li><i class="bi bi-cash-coin"></i> Clear visit fee</li>
-  <li><i class="bi bi-shield-check"></i> Careful work</li>
-  <li><i class="bi bi-phone"></i> Easy booking</li>
-</ul>
+<div class="perks my-3">
+  <div><i class="bi bi-cash-coin"></i> Clear visit fee</div>
+  <div><i class="bi bi-shield-check"></i> Careful work</div>
+  <div><i class="bi bi-phone"></i> Easy booking</div>
+  <div><i class="bi bi-geo-alt"></i> Across Dubai</div>
+</div>
 
-<h2 class="h4 mt-5 mb-3">What do you need?</h2>
+<p class="eyebrow">What do you need?</p>
+<h2 class="h4 mb-3">Choose your problem, we handle the rest</h2>
+<div class="tiles">
+  {% for s in services %}
+    <a href="{% url 'service' s.id %}"><i class="bi bi-{{ s.icon }}"></i><span>{{ s.name }}</span></a>
+  {% endfor %}
+</div>
+
+<p class="eyebrow">Our services</p>
+<h2 class="h4 mb-3">Services in Dubai</h2>
 {% include 'cards.html' %}
 
 <h2 class="h4 mt-5 mb-3">Areas we cover</h2>
