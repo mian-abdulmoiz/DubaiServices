@@ -2,9 +2,7 @@ django
 pillow
 python-dotenv
 dj-database-url
-django-cloudinary-storage
-whitenoise
-dj-database-url
-psycopg2-binary
-dj-database-url
 psycopg[binary]
+whitenoise
+cloudinary
+django-cloudinary-storage
