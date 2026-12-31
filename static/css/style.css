@@ -457,3 +457,20 @@ html body main .line-list li:hover,
 html body main .steps li:hover {
   transform: translateY(-5px); border-color: var(--c4) !important;
 }
+
+/* compact areas and steps */
+html body main .line-list { grid-template-columns: repeat(2, 1fr); gap: .75rem; }
+
+html body main .line-list li {
+  min-height: 0; padding: .65rem .9rem; font-size: .9rem; border-radius: 12px;
+}
+
+html body main .steps li {
+  flex-direction: row; align-items: center; gap: .75rem;
+  min-height: 0; padding: .8rem 1rem; font-size: .95rem; border-radius: 14px;
+}
+html body main .steps li::before { flex: none; width: 36px; height: 36px; font-size: .9rem; }
+
+@media (min-width: 768px) {
+  html body main .line-list { grid-template-columns: repeat(4, 1fr); }
+}
