@@ -371,3 +371,53 @@ main h2, .line-list li, .steps li, .navbar-brand, .pills .nav-link, .tiles a { c
 footer.container { background: var(--c1) !important; border-radius: 20px; }
 footer.container p { color: #fff; }
 .toast-pop { background: var(--c2) !important; color: #fff !important; }
+
+/* dark blue cards and navbar */
+body .floating,
+body .box:not(.hero),
+body .tiles a,
+body .areas li {
+  background: var(--c2) !important;
+  border: 1px solid var(--c3) !important;
+  color: #fff !important;
+}
+
+body main .box:not(.hero) h1,
+body main .box:not(.hero) h2,
+body main .box:not(.hero) h3,
+body main .box:not(.hero) p,
+body main .box:not(.hero) .text-secondary,
+body main .tiles a,
+body .floating .navbar-brand,
+body .floating .pills .nav-link { color: #fff !important; }
+
+body main .box:not(.hero) a.accent:not(.btn),
+body main .tiles i,
+body .floating .accent { color: var(--c5) !important; }
+
+body .floating .liquid { background: var(--c3) !important; }
+body .floating .navbar-toggler { filter: none; }
+
+/* perks, areas and steps as dark blue cards */
+body main .line-list {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: .75rem;
+  list-style: none; padding: 0;
+}
+body main .line-list li,
+body main .perks > div,
+body main .steps li {
+  background: var(--c2) !important; color: #fff !important;
+  border: 1px solid var(--c3); border-radius: 14px;
+  padding: 1rem; font-weight: 600;
+  box-shadow: 0 6px 18px rgba(11,42,61,.15);
+}
+body main .line-list i,
+body main .perks i,
+body main .steps li::before { color: var(--c5) !important; }
+
+body main h2 { color: var(--c1) !important; }
+body main .eyebrow { color: var(--c3) !important; }
+
+@media (min-width: 768px) {
+  body main .line-list { grid-template-columns: repeat(4, 1fr); }
+}
