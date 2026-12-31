@@ -340,84 +340,120 @@ main h2, .line-list li, .steps li { color: var(--c1); }
 .pills .nav-link, .navbar-brand { color: var(--c1) !important; }
 .navbar-toggler { filter: invert(1); }
 
-/* no glass: solid surfaces */
-.box, .floating, .actions, .table-responsive, .pop, .toast-pop, footer.container {
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
+/* premium minimalism + subtle glass */
+html body {
+  background: radial-gradient(circle at 85% 8%, rgba(77,182,214,.18), transparent 40%),
+              radial-gradient(circle at 5% 70%, rgba(169,228,247,.3), transparent 40%),
+              #f7fcff !important;
+  background-attachment: fixed !important;
+  color: var(--c1) !important;
 }
 
-.floating, .actions, .pop, .box:not(.hero), .areas li {
-  background: #fff !important; color: var(--c1) !important;
-  border: 1px solid var(--c5) !important;
-  box-shadow: 0 6px 18px rgba(11,42,61,.1) !important;
+html body .floating, html body .actions, html body .pop,
+html body .box:not(.hero), html body .tiles a,
+html body .line-list li, html body .steps li {
+  background: rgba(255,255,255,.65) !important;
+  border: 1px solid rgba(11,42,61,.08) !important;
+  border-radius: 18px;
+  box-shadow: 0 8px 30px rgba(11,42,61,.06) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  backdrop-filter: blur(14px) !important;
+  color: var(--c1) !important;
 }
+html body .floating, html body .actions { border-radius: 40px; }
 
-/* solid dark hero with white text */
-.hero.box {
-  background: var(--c1) !important; border: 0 !important;
-  box-shadow: 0 10px 28px rgba(11,42,61,.2) !important;
-}
-.hero h1, .hero p, .hero .accent { color: #fff !important; }
+body main h1, body main h2, body main h3, body main p, body main label,
+body main .line-list li, body main .steps li, body main .tiles a,
+body .floating .navbar-brand, body .floating .pills .nav-link, body .pop h3 { color: var(--c1) !important; }
+body main a.accent:not(.btn), body main i, body main .steps li::before,
+body .floating .accent, body main .eyebrow { color: var(--c3) !important; }
+body .floating .liquid { background: rgba(77,182,214,.18) !important; box-shadow: none !important; }
+body .floating .navbar-toggler { filter: invert(1); }
 
-/* dark text on the white parts */
-main h2, .line-list li, .steps li, .navbar-brand, .pills .nav-link, .tiles a { color: var(--c1) !important; }
-.tiles a { background: #fff; border-color: var(--c5); }
-.services-grid .box:not(:has(img)) h3,
-.services-grid .box:not(:has(img)) p, .box:not(.hero) .text-secondary { color: var(--c1) !important; }
-.liquid { background: var(--c5) !important; box-shadow: none !important; }
-.form-control, .form-select { background-color: #fff !important; color: var(--c1) !important; }
+/* one strong dark area */
+html body .hero.box { background: var(--c1) !important; border: 0 !important; border-radius: 28px; }
+html body main .hero h1, html body main .hero p, html body main .hero p i,
+html body main .hero .accent { color: #fff !important; }
 
-/* footer and toast messages stay readable */
-footer.container { background: var(--c1) !important; border-radius: 20px; }
-footer.container p { color: #fff; }
-.toast-pop { background: var(--c2) !important; color: #fff !important; }
+/* text on photo cards stays white */
+body main .services-grid .box:has(img) h3,
+body main .services-grid .box:has(img) p { color: #fff !important; }
+body main .services-grid .box:has(img) a.accent { color: var(--c5) !important; }
 
-/* dark blue cards and navbar */
-body .floating,
-body .box:not(.hero),
-body .tiles a,
-body .areas li {
-  background: var(--c2) !important;
-  border: 1px solid var(--c3) !important;
+/* calm buttons, forms and footer */
+body .btn-accent { background: var(--c1) !important; color: #fff !important; box-shadow: none !important; }
+body .hero .btn-accent { background: #fff !important; color: var(--c1) !important; }
+body .btn-accent::after, body .actions a::after { display: none; }
+body .actions a { box-shadow: none !important; }
+body .form-control, body .form-select { background-color: #fff !important; color: var(--c1) !important; border-color: var(--c5); }
+body .table { --bs-table-bg: transparent; --bs-table-color: #0B2A3D; --bs-table-hover-color: #0B2A3D; }
+body footer.container { background: none !important; border: 0; border-top: 1px solid rgba(11,42,61,.1); border-radius: 0; box-shadow: none; }
+body footer.text-secondary, body footer p { color: var(--c2) !important; }
+
+/* visible cards and navbar */
+html body .floating,
+html body .actions,
+html body .pop,
+html body .box:not(.hero),
+html body .tiles a,
+html body .line-list li,
+html body .steps li {
+  background: rgba(16,78,111,.94) !important;
+  border: 1px solid rgba(169,228,247,.35) !important;
+  box-shadow: inset 0 1px 0 rgba(230,248,255,.2), 0 10px 26px rgba(11,42,61,.22) !important;
   color: #fff !important;
 }
 
-body main .box:not(.hero) h1,
-body main .box:not(.hero) h2,
-body main .box:not(.hero) h3,
-body main .box:not(.hero) p,
-body main .box:not(.hero) .text-secondary,
-body main .tiles a,
-body .floating .navbar-brand,
-body .floating .pills .nav-link { color: #fff !important; }
+html body .floating .navbar-brand,
+html body .floating .pills .nav-link,
+html body main .box:not(.hero) h1,
+html body main .box:not(.hero) h3,
+html body main .box:not(.hero) p,
+html body main .box:not(.hero) label,
+html body main .tiles a,
+html body main .line-list li,
+html body main .steps li,
+html body .pop h3 { color: #fff !important; }
 
-body main .box:not(.hero) a.accent:not(.btn),
-body main .tiles i,
-body .floating .accent { color: var(--c5) !important; }
+html body .floating .accent,
+html body main .tiles i,
+html body main .line-list i,
+html body main .steps li::before,
+html body main .box:not(.hero) i,
+html body main .box:not(.hero) a.accent:not(.btn) { color: var(--c5) !important; }
 
-body .floating .liquid { background: var(--c3) !important; }
-body .floating .navbar-toggler { filter: none; }
+html body .floating .liquid { background: rgba(169,228,247,.22) !important; }
+html body .floating .navbar-toggler { filter: none; }
 
-/* perks, areas and steps as dark blue cards */
-body main .line-list {
-  display: grid; grid-template-columns: repeat(2, 1fr); gap: .75rem;
-  list-style: none; padding: 0;
+/* areas and how it works cards */
+html body main .line-list,
+html body main .steps {
+  display: grid; gap: 1rem; padding: 0; list-style: none;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
 }
-body main .line-list li,
-body main .perks > div,
-body main .steps li {
-  background: var(--c2) !important; color: #fff !important;
-  border: 1px solid var(--c3); border-radius: 14px;
-  padding: 1rem; font-weight: 600;
-  box-shadow: 0 6px 18px rgba(11,42,61,.15);
+html body main .steps { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+
+html body main .line-list li,
+html body main .steps li {
+  box-sizing: border-box; min-width: 0; height: auto; margin: 0;
+  overflow-wrap: break-word; line-height: 1.4; border-radius: 18px;
+  background: linear-gradient(145deg, var(--c2), var(--c1)) !important;
+  transition: transform .25s, border-color .25s;
 }
-body main .line-list i,
-body main .perks i,
-body main .steps li::before { color: var(--c5) !important; }
-
-body main h2 { color: var(--c1) !important; }
-body main .eyebrow { color: var(--c3) !important; }
-
-@media (min-width: 768px) {
-  body main .line-list { grid-template-columns: repeat(4, 1fr); }
+html body main .line-list li {
+  display: flex; align-items: center; justify-content: space-between; gap: .75rem;
+  min-height: 76px; padding: 1.1rem 1.25rem;
+}
+html body main .steps li {
+  display: flex; flex-direction: column; align-items: flex-start; gap: .75rem;
+  min-height: 150px; padding: 1.5rem; font-size: 1.1rem;
+}
+html body main .steps li::before {
+  display: grid; place-items: center; width: 48px; height: 48px;
+  border-radius: 50%; background: rgba(169,228,247,.15);
+  font-size: 1.1rem;
+}
+html body main .line-list li:hover,
+html body main .steps li:hover {
+  transform: translateY(-5px); border-color: var(--c4) !important;
 }
