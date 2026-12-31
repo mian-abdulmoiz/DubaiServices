@@ -14,4 +14,9 @@ urlpatterns = [
     path('book/', views.book, name='book'),
     path('bookings/', views.bookings, name='bookings'),
     path('bookings/<int:pk>/', views.detail, name='detail'),
+    path('about/', views.info, {'page': 'about'}, name='about'),
+    path('faqs/', views.info, {'page': 'faqs'}, name='faqs'),
+    path('terms/', views.info, {'page': 'terms'}, name='terms'),
+    path('privacy/', views.info, {'page': 'privacy'}, name='privacy'),
+    path('subscribe/', views.subscribe, name='subscribe'),
 ]

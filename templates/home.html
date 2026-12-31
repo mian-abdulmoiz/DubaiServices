@@ -28,14 +28,14 @@
 <h2 class="h4 mb-3">Services in Dubai</h2>
 {% include 'cards.html' %}
 
-<h2 class="h4 mt-5 mb-3">Areas we cover</h2>
+<h2 id="areas" class="h4 mt-5 mb-3">Areas we cover</h2>
 <ul class="line-list">
   {% for a in areas %}
     <li>{{ a.name }}</li>
   {% endfor %}
 </ul>
 
-<h2 class="h4 mt-5 mb-3">How it works</h2>
+<h2 id="how" class="h4 mt-5 mb-3">How it works</h2>
 <ol class="steps">
   <li>Create your account</li>
   <li>Choose a service, area and date</li>

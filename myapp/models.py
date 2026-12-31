@@ -35,3 +35,10 @@ class booking(models.Model):
 
     def __str__(self):
         return f'{self.name} - {self.service}'
+
+class subscriber(models.Model):
+    email = models.EmailField(unique=True)
+    joined = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.email

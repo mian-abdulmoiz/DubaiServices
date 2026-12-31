@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="box p-4">
+{% if page == 'about' %}
+  <h1>About us</h1>
+  <p>{{ NAME }} provides electrical, plumbing and drain services in Dubai.</p>
+  <p>Call {{ PHONE }}. The visit fee is AED {{ FEE }}.</p>
+{% elif page == 'faqs' %}
+  <h1>FAQs and home care tips</h1>
+  <h3 class="h5">How do I book?</h3><p>Create an account, then choose a service, area and date.</p>
+  <h3 class="h5">What is the visit fee?</h3><p>AED {{ FEE }}.</p>
+  <h3 class="h5">How can I avoid blocked drains?</h3><p>Keep grease, wipes and hair out of the drain.</p>
+  <h3 class="h5">A breaker keeps tripping. What should I do?</h3><p>Stop resetting it and book an electrician.</p>
+{% elif page == 'terms' %}
+  <h1>Terms of Service</h1>
+  <p>A booking is a request. It is confirmed when we call you.</p>
+  <p>The visit fee is AED {{ FEE }}. Contact us to change or cancel a booking.</p>
+{% else %}
+  <h1>Privacy Policy</h1>
+  <p>We collect your account details, booking details and subscription email to provide our services.</p>
+  <p>Our website providers store this data for us. Call us to ask for it to be deleted.</p>
+  <h3 class="h5" id="do-not-sell">Do Not Sell My Information</h3>
+  <p>We do not sell your personal information.</p>
+{% endif %}
+</div>
+{% endblock %}

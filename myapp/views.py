@@ -52,3 +52,22 @@ def bookings(request):
 def detail(request, pk):
     item = get_object_or_404(booking, pk=pk, user=request.user)
     return render(request, 'detail.html', {'item': item})
+
+from django import forms
+from django.views.decorators.http import require_POST
+from .models import subscriber
+
+
+def info(request, page):
+    return render(request, 'info.html', {'page': page})
+
+
+@require_POST
+def subscribe(request):
+    try:
+        email = forms.EmailField().clean(request.POST.get('email'))
+        subscriber.objects.get_or_create(email=email.lower())
+        messages.success(request, 'Thank you for subscribing.')
+    except forms.ValidationError:
+        messages.success(request, 'Please enter a valid email.')
+    return redirect('home')

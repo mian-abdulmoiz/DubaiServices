@@ -23,3 +23,6 @@ admin.site.unregister(User)
 @admin.register(User)
 class OneSuperUserAdmin(UserAdmin):
     readonly_fields = ('is_superuser',)
+
+from .models import subscriber
+admin.site.register(subscriber)
