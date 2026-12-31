@@ -332,3 +332,42 @@ h1, h2, h3, .line-list li, .steps li { color: var(--c6); }
 @media (max-width: 767px) {
   .services-grid .box:has(img) { height: 240px !important; }
 }
+
+/* plain white background */
+body { background: #fff !important; color: var(--c1); }
+main h2, .line-list li, .steps li { color: var(--c1); }
+.floating, .areas li, .tiles a { background: #fff; border-color: var(--c5); color: var(--c1); }
+.pills .nav-link, .navbar-brand { color: var(--c1) !important; }
+.navbar-toggler { filter: invert(1); }
+
+/* no glass: solid surfaces */
+.box, .floating, .actions, .table-responsive, .pop, .toast-pop, footer.container {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+.floating, .actions, .pop, .box:not(.hero), .areas li {
+  background: #fff !important; color: var(--c1) !important;
+  border: 1px solid var(--c5) !important;
+  box-shadow: 0 6px 18px rgba(11,42,61,.1) !important;
+}
+
+/* solid dark hero with white text */
+.hero.box {
+  background: var(--c1) !important; border: 0 !important;
+  box-shadow: 0 10px 28px rgba(11,42,61,.2) !important;
+}
+.hero h1, .hero p, .hero .accent { color: #fff !important; }
+
+/* dark text on the white parts */
+main h2, .line-list li, .steps li, .navbar-brand, .pills .nav-link, .tiles a { color: var(--c1) !important; }
+.tiles a { background: #fff; border-color: var(--c5); }
+.services-grid .box:not(:has(img)) h3,
+.services-grid .box:not(:has(img)) p, .box:not(.hero) .text-secondary { color: var(--c1) !important; }
+.liquid { background: var(--c5) !important; box-shadow: none !important; }
+.form-control, .form-select { background-color: #fff !important; color: var(--c1) !important; }
+
+/* footer and toast messages stay readable */
+footer.container { background: var(--c1) !important; border-radius: 20px; }
+footer.container p { color: #fff; }
+.toast-pop { background: var(--c2) !important; color: #fff !important; }
