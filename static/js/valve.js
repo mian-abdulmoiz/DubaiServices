@@ -91,7 +91,7 @@ function animate(time) {
   const t = still ? 0 : time / 1000;
   const scrolled = still ? 0 : Math.min(window.scrollY / 600, 1);
   wheel.rotation.y = t * .8 + scrolled * Math.PI * 4;
-  model.position.y = -scrolled * .8;
+  model.rotation.y = mouseX * .8;
   drop.position.y = -1.8 - (t % 1.4) * .8;
   model.rotation.y = Math.sin(t * .5) * .35 + mouseX * .8;
   model.rotation.x = .25 + mouseY * .4;
