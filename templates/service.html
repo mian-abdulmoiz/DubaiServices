@@ -10,7 +10,7 @@
       <p>Visit fee <strong class="accent">AED {{ FEE }}</strong></p>
       <a class="btn btn-accent btn-lg" href="{% url 'book' %}?service={{ item.id }}">Book this service</a>
     </div>
-    {% if item.image %}<div class="col-lg-5"><img class="img-fluid rounded-4" src="{{ item.image.url }}" alt="{{ item.name }}"></div>{% endif %}
+    {% if item.image %}<div class="col-lg-5"><img class="img-fluid rounded-4" src="{{ item.photo }}" alt="{{ item.name }}"></div>{% endif %}
   </div>
 </section>
 <div class="row g-3">

@@ -42,6 +42,18 @@
   <li>We call you to confirm</li>
 </ol>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="{% static 'js/valve.js' %}"></script>
+<script>
+if (window.matchMedia('(min-width: 768px)').matches) {
+  window.addEventListener('load', () => {
+    const lib = document.createElement('script');
+    lib.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+    lib.onload = () => {
+      const valve = document.createElement('script');
+      valve.src = "{% static 'js/valve.js' %}";
+      document.body.appendChild(valve);
+    };
+    document.body.appendChild(lib);
+  });
+}
+</script>
 {% endblock %}

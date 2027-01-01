@@ -9,7 +9,12 @@ class service(models.Model):
     description = models.TextField()
     includes = models.TextField(blank=True, help_text='One item per line')
     image = models.ImageField(upload_to='services/', blank=True)
-
+    @property
+    def photo(self):
+        if not self.image:
+            return ''
+        # Cloudinary sends a smaller, optimised copy
+        return self.image.url.replace('/upload/', '/upload/f_auto,q_auto,w_800/')
     def __str__(self):
         return self.name
 

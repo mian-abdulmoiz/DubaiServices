@@ -81,3 +81,5 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--c4); outline-of
 @media (prefers-reduced-motion: reduce) { .reveal, .reveal.hide { translate: none; } }
 @media (prefers-reduced-transparency: reduce) { .floating, .actions { background: var(--c1); backdrop-filter: none; -webkit-backdrop-filter: none; } }
 @media (prefers-contrast: more) { .floating, .actions { background: var(--c1); border-color: #fff; } }
+
+@media (max-width: 767px) { .hero .valve3d { display: none; } }

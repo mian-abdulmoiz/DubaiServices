@@ -95,7 +95,7 @@ function animate(time) {
   drop.position.y = -1.8 - (t % 1.4) * .8;
   model.rotation.y = Math.sin(t * .5) * .35 + mouseX * .8;
   model.rotation.x = .25 + mouseY * .4;
-  renderer.render(scene, camera);
+  if (window.scrollY < window.innerHeight) renderer.render(scene, camera);
   requestAnimationFrame(animate);
 }
 requestAnimationFrame(animate);

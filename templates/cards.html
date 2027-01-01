@@ -1,7 +1,7 @@
 <div class="row services-grid">
 {% for s in services %}
   <div class="col-6 col-lg-4"><div class="box h-100 reveal position-relative">
-    {% if s.image %}<img src="{{ s.image.url }}" alt="{{ s.name }}" class="img-fluid rounded mb-3">{% endif %}
+    {% if s.image %}<img src="{{ s.photo }}" alt="{{ s.name }}" class="img-fluid rounded mb-3" loading="lazy" decoding="async">{% endif %}
     <i class="bi bi-{{ s.icon }} icon"></i>
     <h3 class="h6 mt-3">{{ s.name }}</h3>
     <p class="small text-secondary">{{ s.description }}</p>
