@@ -1,14 +1,7 @@
 {% extends 'base.html' %}
 {% load static %}
 {% block content %}
-<section class="box hero">
-  <img class="hero-bg" src="{% static 'images/hero.jpg' %}" alt="">
-  <p class="accent mb-2"><i class="bi bi-geo-alt"></i> Serving Dubai</p>
-  <h1 class="display-5 fw-bold">Electric and plumbing problems, <span class="accent">fixed properly.</span></h1>
-  <p class="text-secondary">Drain opening, leak repair, wiring and more. Visit fee AED {{ FEE }}.</p>
-  <a class="btn btn-accent btn-lg" href="{% url 'book' %}">Book a visit</a>
-<div class="valve3d" id="valve" aria-hidden="true"></div>
-</section>
+{% include 'story3d.html' %}
 <div class="perks my-3">
   <div><i class="bi bi-cash-coin"></i> Clear visit fee</div>
   <div><i class="bi bi-shield-check"></i> Careful work</div>
@@ -42,18 +35,6 @@
   <li>We call you to confirm</li>
 </ol>
 
-<script>
-if (window.matchMedia('(min-width: 768px)').matches) {
-  window.addEventListener('load', () => {
-    const lib = document.createElement('script');
-    lib.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
-    lib.onload = () => {
-      const valve = document.createElement('script');
-      valve.src = "{% static 'js/valve.js' %}";
-      document.body.appendChild(valve);
-    };
-    document.body.appendChild(lib);
-  });
-}
+
 </script>
 {% endblock %}

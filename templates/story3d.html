@@ -1,0 +1,20 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/story3d.css' %}">
+<section class="story3d" id="story">
+  <div class="stage">
+    <p class="word" id="word" aria-hidden="true">FLOW</p>
+    <canvas id="view" aria-label="A 3D pipe valve that comes apart as you scroll"></canvas>
+    <div class="cap on">
+      <h1>Electric and plumbing problems, fixed properly.</h1>
+      <p>Serving Dubai. Visit fee AED {{ FEE }}.</p>
+      <a class="btn btn-accent btn-lg" href="{% url 'book' %}">Book a visit</a>
+    </div>
+    <div class="cap"><h2>We find the faulty part.</h2><p>Drains, leaks, wiring, heaters and pumps.</p></div>
+    <div class="cap">
+      <h2>Then we put it right.</h2>
+      <a class="btn btn-accent btn-lg" href="{% url 'services' %}">See services</a>
+    </div>
+  </div>
+</section>
+<script type="importmap">{"imports":{"three":"{% static 'vendor/three.module.min.js' %}","three/addons/":"{% static 'vendor/addons/' %}"}}</script>
+<script type="module" src="{% static '3d/story.js' %}"></script>

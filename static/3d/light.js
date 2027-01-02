@@ -1,0 +1,12 @@
+// Renderer and light. The canvas is see-through, so the page's colour and its giant words sit BEHIND the 3D.
+import { THREE } from "./make.js";
+export function studio(cv, low = false) {
+  const r = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: "high-performance" }); r.setClearColor(0, 0); r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 1; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, .1, 200);
+  // a photo studio made of glowing panels: this is what the chrome and the paint reflect
+  const room = new THREE.Scene(), panel = (w, h, x, y, z, v, c = "#ffffff") => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(v), side: 2 })); m.position.set(x, y, z); m.lookAt(0, 0, 0); room.add(m); }; room.add(new THREE.Mesh(new THREE.SphereGeometry(30, 32, 20), new THREE.ShaderMaterial({ side: 1, vertexShader: "varying float y; void main(){ y=normalize(position).y; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }", fragmentShader: "varying float y; void main(){ vec3 a=vec3(.10,.085,.08), b=vec3(.36,.37,.40), c=vec3(.80,.86,.95); gl_FragColor=vec4(y<0. ? mix(b,a,smoothstep(0.,-.25,y)) : mix(b,c,smoothstep(0.,.9,y)),1.); }" })));
+  panel(16, 7, 0, 15, 4, 5); panel(5, 14, -15, 6, 9, 4.5); panel(4, 14, 16, 5, 7, 3.5, "#ffe2c4"); panel(26, 1.6, 0, 5, 17, 6); panel(18, 3, 0, 8, -16, 3, "#dfeaff");
+  const pm = new THREE.PMREMGenerator(r); scene.environment = pm.fromScene(room, .012).texture; scene.environmentIntensity = .85;
+  const sun = new THREE.DirectionalLight("#fff1dc", 2.6), hemi = new THREE.HemisphereLight("#ffffff", "#8a6a55", .35), dir = new THREE.Vector3(-.45, 1, .62).normalize(); sun.castShadow = true; sun.shadow.mapSize.setScalar(low ? 1024 : 2048); sun.shadow.radius = 5; sun.shadow.bias = -.0004; scene.add(sun, sun.target, hemi);
+  return { r, scene, cam, sun, hemi, dir, focus(p, s) { sun.target.position.copy(p); sun.position.copy(p).addScaledVector(dir, 30); const c = sun.shadow.camera; if (c.right !== s) { Object.assign(c, { left: -s, right: s, top: s, bottom: -s, near: 8, far: 60 }); c.updateProjectionMatrix(); sun.shadow.normalBias = s * .006; } }, size(w, h, d) { r.setPixelRatio(d); r.setSize(w, h, false); cv.style.width = w + "px"; cv.style.height = h + "px"; cam.aspect = w / h; cam.updateProjectionMatrix(); }, draw() { r.render(scene, cam); } };
+}

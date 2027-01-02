@@ -1,0 +1,11 @@
+body { overflow-x: clip; }
+.story3d { height: 300vh; margin-inline: calc(50% - 50vw); }
+.story3d .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #0B2A3D; color: #E6F8FF; }
+.story3d canvas { position: absolute; inset: 0; pointer-events: none; }
+.story3d .word { position: absolute; top: 20%; width: 100%; max-width: none; margin: 0; text-align: center; font-size: 22vw; font-weight: 900; line-height: 1; color: #104E6F; }
+.story3d .cap { position: absolute; left: max(1.25rem, 6vw); bottom: 110px; max-width: min(30rem, 88vw); opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s; }
+.story3d .cap.on { opacity: 1; visibility: visible; }
+.story3d h1, .story3d h2 { font-size: clamp(1.8rem, 4vw, 3rem); letter-spacing: -.02em; line-height: 1.1; }
+.story3d .btn-accent { background: #E6F8FF !important; color: #0B2A3D !important; }
+.story3d.no3d { height: auto; }
+.story3d.no3d .stage { height: 80vh; }
